@@ -1,6 +1,6 @@
 [project]
 name = "canopus-dsl"
-version = "0.3.0"
+version = "0.4.0"
 description = "Canopus DSL - The DSL for ML pipelines pattern matching"
 readme = "README.md"
 authors = [
