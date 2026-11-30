@@ -31,6 +31,7 @@ from canopus_dsl.lib import (
         ("test_simple.canopus", 10, []),
         ("test_import.canopus", 5, ["Q3", "Q4"]),
         ("test_mono.canopus", 1, []),
+        ("tutorial_first_pattern.canopus", 1, []),
     ],
 )
 def test_parse_resource_file(

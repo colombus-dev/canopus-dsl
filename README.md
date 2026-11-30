@@ -98,4 +98,6 @@ Rules:
 
 ## Examples
 
+New to the language? The [tutorial](./docs/TUTORIAL.md) walks through writing your first pattern from the anti-pattern catalog. Whether the language can state every catalog anti-pattern is verified by the [domain-coverage matrix](./docs/COVERAGE_DOMAIN.md).
+
 Examples of the canopus DSL can be found under the [tests/resources](./tests/resources/) directory and package use in the [main.py](./main.py) file.
