@@ -9,7 +9,7 @@ from canopus_dsl.generated.CanopusDSLParser import CanopusDSLParser
 def parse_string(content: str) -> ConcreteCanopusDSLListener:
     """Parse the given string aand return the initialized canopus listener.
 
-    Once initialized, the retrieved patterns are accessible via the `patterns` attribute.
+    Once initialized, the retrieved patterns are accessible via the `ConcreteCanopusDSLListener.program.patterns` attribute.
 
     Args:
         content (str): the string to parse
@@ -48,4 +48,8 @@ def parse_string(content: str) -> ConcreteCanopusDSLListener:
             )
         )
     canopus_listener.errors = errors
+    if errors:
+        # A parse error means no clean model: callers gate on program is not
+        # None instead of duplicating error checks (ADR-0005).
+        canopus_listener.program = None
     return canopus_listener

@@ -1,0 +1,10 @@
+# First pattern, built up in docs/TUTORIAL.md.
+# The `Contamination` anti-pattern (catalog 1.1) which corresponds to retraining after inspecting evaluation results.
+
+pattern Contamination =
+  [ step = "Modeling" ]
+  -> [ step = "Training" ]
+  -> [ step = "Prediction" ]
+  -> [ step = "Evaluation" ]*
+  -> [ step != "Modeling" ]*
+  -> [ step = "Training" ]
