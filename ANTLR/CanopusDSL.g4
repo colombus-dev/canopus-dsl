@@ -35,7 +35,7 @@ multipOperator: '*' | '+';
 expr: multipExpr ('->' multipExpr)*;
 
 // Conditions inside [...]
-condition: LABEL comparator STRING;
+condition: LABEL comparator (STRING | CAPTURE);
 
 comparator: '=' | '!=';
 
@@ -46,6 +46,7 @@ END_OP: 'end';
 
 ID: [A-Z][a-zA-Z0-9_]*;
 LABEL: [a-z][a-zA-Z0-9_]*;
+CAPTURE: '$' [a-z][a-zA-Z0-9_]*; // $ unused elsewhere; lowercase-first like LABEL
 STRING: '"' (~["\r\n])* '"';
 WS: [ \t\r\n]+ -> skip;
 WILDCARD: '*';

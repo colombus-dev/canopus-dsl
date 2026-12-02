@@ -5,7 +5,7 @@ expression, the pattern owning it, and a read-only :class:`ProgramContext`
 holding program-wide facts (e.g. the known names for resolution).
 """
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 
 from canopus_dsl.errors import Issue
 from canopus_dsl.lib import AlternativeExpr, Pattern, Program, SequenceExpr
@@ -25,6 +25,29 @@ def iter_expr_leaves(sequence: list[object]) -> list[object]:
         else:
             leaves.append(node)
     return leaves
+
+
+def iter_branch_events(
+    sequence: list[object],
+) -> Iterable[tuple[str, object]]:
+    """Source-order walk yielding (tag, node): 'branch' opens one alternative's
+    scope, 'end' closes it, 'leaf' is any other node. Order and branch
+    boundaries are explicit, so rules with scope state consume this stream;
+    the flat :func:`iter_expr_leaves` keeps order but loses boundaries (a leaf
+    cannot tell whether it sits inside a group), which bindings need.
+    """
+    for node in sequence:
+        if isinstance(node, AlternativeExpr):
+            for alt in node.alternatives:
+                yield ("branch", alt)
+                yield from iter_branch_events(
+                    alt.steps if isinstance(alt, SequenceExpr) else [alt]
+                )
+                yield ("end", alt)
+        elif isinstance(node, SequenceExpr):
+            yield from iter_branch_events(node.steps)
+        else:
+            yield ("leaf", node)
 
 
 class ProgramContext:

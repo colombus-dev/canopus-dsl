@@ -19,6 +19,7 @@ class Condition(BaseModel):
     key: str
     op: str
     value: str
+    capture: bool = False
 
 
 class ElementExpr(Expr):
@@ -121,7 +122,6 @@ class ConcreteCanopusDSLListener(CanopusDSLListener):
     def exitWildcardAtom(self, ctx: CanopusDSLParser.WildcardAtomContext) -> None:
         self.__values.append(WildcardExpr())
 
-
     # ------------------------------------
     # quantified : primary multipOperator?
     # ------------------------------------
@@ -184,13 +184,18 @@ class ConcreteCanopusDSLListener(CanopusDSLListener):
             self.__values.append(SequenceExpr(steps=items))
 
     # ------------------------------------
-    # condition : LABEL comparator STRING
+    # condition : LABEL comparator (STRING | CAPTURE)
     # ------------------------------------
     def exitCondition(self, ctx: CanopusDSLParser.ConditionContext) -> None:
         key = ctx.LABEL().getText()
         op = ctx.comparator().getText()
-        value = ctx.STRING().getText().strip('"')
-        self.__values.append(Condition(key=key, op=op, value=value))
+        if ctx.STRING():
+            value = ctx.STRING().getText().strip('"')
+            capture = False
+        else:
+            value = ctx.CAPTURE().getText()[1:]  # strip the leading '$'
+            capture = True
+        self.__values.append(Condition(key=key, op=op, value=value, capture=capture))
 
     # ------------------------------------
     # importPatterns : 'import' ID (',' ID)*;

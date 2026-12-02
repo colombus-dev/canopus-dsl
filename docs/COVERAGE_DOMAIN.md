@@ -30,13 +30,4 @@ parametrized suite in [`tests/unit/test_domain_coverage.py`](../tests/unit/test_
 
 ## Gaps
 
-The DSL stayed out of the XSLT trap (see `docs/adr/000x-dataflow-pattern-variables.md`):
-conditions are conjunctive equality/inequality on step descriptors, one
-descriptor role per value. The catalog pushes against that boundary in two
-places. The boundary itself is audit point 3 (an explicit README *non-goals*
-section, not yet written); the dataflow ADR (`docs/adr/000x-dataflow-pattern-variables.md`)
-already states matching stays equality on bound values, with no computation.
-
-1. **Dataflow**: Most of the patterns in the catalog require to use dataflow for proper bad practices caracterization. For instance, patterns addressing data leakage often require to track the variables used (e.g., same dataframe used in fit and score)
-
 1. **Some patterns need set-substraction for the final result** (5.1). Canopus's bracket conditions only express conjunctive equality/inequality per single step, so the precise 5.1 check "sensitive feature handled, but no mitigation step anywhere" cannot be written as one pattern and must instead be composed in Colombus as the set subtraction match(SensitiveHandled) − match(HasMitigation), where each half is an expressible pattern.

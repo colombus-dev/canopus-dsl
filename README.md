@@ -89,6 +89,14 @@ Rules:
   `*+` and `**` are parse errors.
 - **Element** — `[<label> <op> <value>]` with `=` or `!=`; conditions are
   comma-separated, e.g. `[algoName != "read_csv", step="Data Loading"]`.
+- **Capture** — a condition value may be a pattern variable `$<name>`
+  (lowercase-first, e.g. `$v`): `[consumes = $v]`. First variable use is a declaration,
+  later uses are references; declared variables inside a group branch remains only
+  accessible inside of that group (no reference allowed outside).
+- **Dataflow** — reserved keys `consumes` / `produces` take a capture only;
+  a literal on them is a validation error. A pattern-local scope with
+  branch-snapshot semantics plus at-most-one-`produces` / freshness /
+  `unused-binding` rules is documented in [docs/dataflow.md](./docs/dataflow.md).
 - **Multiplicity** — `*` (zero or more) or `+` (one or more) after a primary,
   e.g. `[step="X"]+` or `Q5*`.
 - **Group** — `( <expr> (| <expr>)* )`: alternatives, each a full sequence.
