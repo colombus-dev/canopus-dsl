@@ -93,10 +93,8 @@ Rules:
   (lowercase-first, e.g. `$v`): `[consumes = $v]`. First variable use is a declaration,
   later uses are references; declared variables inside a group branch remains only
   accessible inside of that group (no reference allowed outside).
-- **Dataflow** — reserved keys `consumes` / `produces` take a capture only;
-  a literal on them is a validation error. A pattern-local scope with
-  branch-snapshot semantics plus at-most-one-`produces` / freshness /
-  `unused-binding` rules is documented in [docs/dataflow.md](./docs/dataflow.md).
+- **Dataflow** — reserved keys `consumes` / `produces` take a capture only (no literal);
+  a capture must be produced by only one `produces` and can be consumed by 0 or more `captures`.
 - **Multiplicity** — `*` (zero or more) or `+` (one or more) after a primary,
   e.g. `[step="X"]+` or `Q5*`.
 - **Group** — `( <expr> (| <expr>)* )`: alternatives, each a full sequence.
